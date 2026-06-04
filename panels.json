@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "active": "free",
+  "panels": {
+    "free": [
+      {"id": "opencode/deepseek-v4-flash-free"},
+      {"id": "opencode/mimo-v2.5-free"}
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "name": "$$PROJECT_NAME$$",
+  "description": "日本語小説「$$PROJECT_NAME$$」の企画・執筆・推敲をエージェントワークフローとして実行するプロジェクト",
+
+  "agent": {
+    "moa-review": {
+      "source": ".opencode/agents/moa-review.md",
+      "description": "4視点（論理整合性/文体表現/時代考証/読者視点）で小説の章をレビュー"
+    },
+    "moa-aggregate": {
+      "source": ".opencode/agents/moa-aggregate.md",
+      "description": "複数視点のレビューを統合し優先順位付き修正リストに集約"
+    }
+  },
+
+  "model": "opencode/big-pickle",
+
+  "permission": {
+    "bash": {
+      "source ~/vecmemori/.venv/bin/activate && python3 *": "allow",
+      "opencode run *": "ask",
+      "mkdir *": "allow",
+      "ls *": "allow"
+    }
+  }
+}
